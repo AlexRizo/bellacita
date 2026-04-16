@@ -91,9 +91,9 @@
 	<Button type="submit" class="w-full" disabled={$submitting}>
 		{#if $submitting}
 			<Spinner />
-			Entrando...
+			Registrando...
 		{:else}
-			Entrar
+			Registrarse
 		{/if}
 	</Button>
 	<div class="flex flex-col items-center justify-between">

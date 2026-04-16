@@ -27,12 +27,12 @@ export const actions = {
 			});
 		} catch (error) {
 			if (isAPIError(error)) {
-				return setError(form, '', 'Correo electrónico o contraseña inválidos');
+				return setError(form, '', 'Correo o contraseña incorrectos.');
 			}
 
 			console.log(error);
 			return setError(form, '', 'Ocurrió un error inesperado');
 		}
-		redirect(303, '/dashboard');
+		throw redirect(303, '/dashboard');
 	}
 };

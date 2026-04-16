@@ -2,21 +2,21 @@
 	import * as Form from '$lib/components/ui/form';
 	import { Input } from '$lib/components/ui/input';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { zod4 } from 'sveltekit-superforms/adapters';
 	import { loginSchema, type LoginSchema } from './login-schema';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import FormError from '$lib/components/common/FormError.svelte';
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { resolve } from '$app/paths';
+	import { zod4Client } from 'sveltekit-superforms/adapters';
 
 	let { data }: { data: SuperValidated<Infer<LoginSchema>> } = $props();
 
-		// Aquí falla: lifecycle_outside_component
+	// Aquí falla: lifecycle_outside_component
 	const form = superForm(data, {
-		validators: zod4(loginSchema)
+		validators: zod4Client(loginSchema)
 	});
 
-	const { form: formData, enhance, errors, submitting, delayed } = form;
+	const { form: formData, enhance, errors, submitting } = form;
 </script>
 
 <form method="POST" use:enhance class="w-xs space-y-5">
@@ -56,8 +56,8 @@
 		<FormError message={$errors._errors?.[0]} submitting={$submitting} />
 	{/if}
 
-	<Button type="submit" class="w-full" disabled={$delayed}>
-		{#if $delayed}
+	<Button type="submit" class="w-full" disabled={$submitting}>
+		{#if $submitting}
 			<Spinner />
 			Entrando...
 		{:else}
