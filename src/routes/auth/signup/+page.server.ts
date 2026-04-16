@@ -32,9 +32,10 @@ export const actions = {
 				}
 				return setError(form, '', error.message);
 			}
+			console.log(error);
 			return setError(form, '', 'Ocurrió un error inesperado');
 		}
 
-		redirect(303, '/dashboard');
+		throw redirect(303, '/dashboard');
 	}
 };
